@@ -19,7 +19,9 @@
 
 ## 项目简介
 
-当前版本：`v1.0.0` · 最近更新：`2026-09-12`
+已验证版本：[**v1.0.0 Release**](https://github.com/Ccmra404/esp32s3-multifunction-terminal/releases/tag/v1.0.0)（2026-09-12） · 主页更新：`2026-11-01`
+
+本页的功能说明、实测数据和展示图片均对应这一已跑通版本。
 
 本项目基于 **ESP32-S3-WROOM-1** 开发，已完成硬件设计与固件移植，
 成功跑通语音对话、唤醒词唤醒、表情动画显示、语音播报等功能。
@@ -58,15 +60,15 @@
 <table align="center">
   <tr>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/pcb_3d_iso.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/pcb_3d_iso.png" width="360" alt="整机 3D 渲染">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/pcb_3d_iso.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/pcb_3d_iso.png" width="360" alt="整机 3D 渲染">
       </a>
       <br>
       <sub>整机 3D 渲染</sub>
     </td>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/device_photo.jpg">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/device_photo.jpg" width="260" alt="设备实拍">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/device_photo.jpg">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/device_photo.jpg" width="260" alt="设备实拍">
       </a>
       <br>
       <sub>设备实拍</sub>
@@ -143,15 +145,15 @@ USB 5V 经 LDO 降压供电。两路电源彼此独立，避免 BUCK 的开关�
 <table align="center">
   <tr>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/schematic_full.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/schematic_full.png" width="540" alt="完整原理图">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/schematic_full.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/schematic_full.png" width="540" alt="完整原理图">
       </a>
       <br>
       <sub>完整原理图</sub>
     </td>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/pcb_layout.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/pcb_layout.png" width="300" alt="PCB 布局">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/pcb_layout.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/pcb_layout.png" width="300" alt="PCB 布局">
       </a>
       <br>
       <sub>PCB 布局</sub>
@@ -299,15 +301,15 @@ idf.py -p COMx flash monitor
 <table align="center">
   <tr>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/idf_launcher.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/idf_launcher.png" width="480" alt="ESP-IDF 启动器">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/idf_launcher.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/idf_launcher.png" width="480" alt="ESP-IDF 启动器">
       </a>
       <br>
       <sub>ESP-IDF 安装管理器</sub>
     </td>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/idf_environment.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/idf_environment.png" width="480" alt="ESP-IDF 环境">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/idf_environment.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/idf_environment.png" width="480" alt="ESP-IDF 环境">
       </a>
       <br>
       <sub>ESP-IDF v6.1 工具链</sub>
@@ -315,15 +317,15 @@ idf.py -p COMx flash monitor
   </tr>
   <tr>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/target_esp32s3.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/target_esp32s3.png" width="480" alt="目标芯片选择">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/target_esp32s3.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/target_esp32s3.png" width="480" alt="目标芯片选择">
       </a>
       <br>
       <sub>选择 ESP32-S3 目标</sub>
     </td>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/board_type.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/board_type.png" width="480" alt="板型配置">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/board_type.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/board_type.png" width="480" alt="板型配置">
       </a>
       <br>
       <sub>ESP32-S3 Terminal 板型</sub>
@@ -331,15 +333,15 @@ idf.py -p COMx flash monitor
   </tr>
   <tr>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/flash_success.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/flash_success.png" width="480" alt="烧录成功">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/flash_success.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/flash_success.png" width="480" alt="烧录成功">
       </a>
       <br>
       <sub>固件烧录成功</sub>
     </td>
     <td align="center">
-      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/serial_monitor.png">
-        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@main/Documentation/images/build/serial_monitor.png" width="480" alt="串口日志">
+      <a href="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/serial_monitor.png">
+        <img src="https://gcore.jsdelivr.net/gh/Ccmra404/esp32s3-multifunction-terminal@v1.0.0/Documentation/images/build/serial_monitor.png" width="480" alt="串口日志">
       </a>
       <br>
       <sub>串口启动日志</sub>
