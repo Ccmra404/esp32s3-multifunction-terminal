@@ -1,37 +1,39 @@
-# ESP32-S3 桌面语音交互终端
+# ESP32-S3 桌面 AI 语音交互终端
 
 <p align="center">
-  <strong>可以离线唤醒、自然对话、表情反馈和语音控制的桌面 AI 终端</strong>
+  <strong>基于 ESP32-S3 (N16R8) 的离线唤醒、48 kHz I2S 全双工语音交互、LVGL 显示与 MCP 控设桌面终端</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/MCU-ESP32--S3%20(N16R8)-2D7F72?style=flat-square" alt="ESP32-S3 N16R8">
+  <img src="https://img.shields.io/badge/Framework-ESP--IDF%206.1%20%2F%20FreeRTOS-1F4E79?style=flat-square" alt="ESP-IDF 6.1">
+  <img src="https://img.shields.io/badge/Audio-ES8311%20%2F%2048kHz%20I2S-6E5AA8?style=flat-square" alt="ES8311 48kHz I2S">
+  <img src="https://img.shields.io/badge/Display-ST7789%20%2F%20LVGL-C46210?style=flat-square" alt="ST7789 LVGL">
+  <img src="https://github.com/Ccmra404/esp32s3-multifunction-terminal/actions/workflows/firmware-build.yml/badge.svg" alt="Firmware Build">
+  <a href="https://github.com/Ccmra404/esp32s3-multifunction-terminal/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-1F6FEB?style=flat-square" alt="Release v1.0.0"></a>
+  <img src="https://img.shields.io/badge/License-MIT-2563EB?style=flat-square" alt="License MIT">
 </p>
 
 <p align="center">
   <a href="#项目简介">项目简介</a> ·
-  <a href="#项目功能">项目功能</a> ·
-  <a href="#项目优化">项目优化</a> ·
+  <a href="#项目优化">核心优化</a> ·
   <a href="#系统结构">系统结构</a> ·
   <a href="#硬件规格">硬件规格</a> ·
   <a href="#硬件设计图">硬件设计图</a> ·
-  <a href="#后续优化方向">后续优化方向</a> ·
   <a href="#软件与固件">软件与固件</a> ·
-  <a href="#执行计划">执行计划</a> ·
+  <a href="#实测数据">实测数据</a> ·
   <a href="#版本记录">版本记录</a>
 </p>
 
 ## 项目简介
 
-已验证版本：[**v1.0.0 Release**](https://github.com/Ccmra404/esp32s3-multifunction-terminal/releases/tag/v1.0.0)（2026-09-12） · 主页更新：`2026-11-01`
+已验证版本：[**v1.0.0 Release**](https://github.com/Ccmra404/esp32s3-multifunction-terminal/releases/tag/v1.0.0)（含 GitHub Actions 自动构建、预编译固件及 SHA256 校验）
 
-本页的功能说明、实测数据和展示图片均对应这一已跑通版本。
+本项目是一套软硬件全栈自研的桌面 AI 语音交互终端：
+- **硬件与电源架构**：基于嘉立创 EDA 完成原理图、双层 PCB 设计与 SMT 回板联调，集成 `ESP32-S3-WROOM-1 (N16R8)`、`ES8311` 音频编解码器 + `NS4150B` 功放、`1.54"` `ST7789` 屏及双 `Type-C` 接口；采用 **Buck / LDO 数模分域电源树**，将数字开关纹波与音频供电链路物理隔离。
+- **固件移植与 OTA 重构**：基于 **ESP-IDF v6.1 + FreeRTOS 双核** 移植自定义 BSP（`esp32s3-terminal`），打通离线唤醒、**48 kHz I2S 全双工语音交互**、LVGL 表情/文字显示及 MCP 设备控制；重构资源包 OTA 擦写与 NVS 状态恢复逻辑，引入**批量预擦除**并支持**坏分区覆写自愈**。
 
-本项目基于 **ESP32-S3-WROOM-1** 开发，已完成硬件设计与固件移植，
-成功跑通语音对话、唤醒词唤醒、表情动画显示、语音播报等功能。
-
-喊一声「你好小智」或按一下按键就能和它说话。它会把你说的话转成文字
-显示在屏幕上，用表情回应你，再用语音把答案讲出来。
-
-硬件配 1.54 寸屏幕、ES8311 编解码器和 NS4150B 功放。
-仓库公开原理图整图、PCB 布局照片、BOM、Gerber、固件工程和调试记录；
-可编辑的 EasyEDA 工程源文件保留在本地。
+仓库公开完整原理图整图、PCB 布局、Gerber、BOM、贴片坐标、固件工程与实测调试记录。
 
 ### 项目状态
 
@@ -258,6 +260,18 @@ ESP32-S3-WROOM-1-N16R8
 固件通过 MCP 工具把屏幕、音量等能力开放给大模型，可以直接用语音控制设备，
 例如「声音小一点」「屏幕调亮一些」。
 
+### 核心固件改造与 OTA 重构（源码锚定）
+
+除基础板型注册外，本仓库在自定义 BSP、音视频链路稳定性与资源包 OTA 可靠性三方面完成了深度适配与重构：
+
+1. **ESP-IDF / FreeRTOS 双核自定义 BSP 移植**（[`config.h`](Firmware/xiaozhi-esp32/main/boards/esp32s3-terminal/config.h) · [`esp32s3_terminal_board.cc`](Firmware/xiaozhi-esp32/main/boards/esp32s3-terminal/esp32s3_terminal_board.cc)）
+   - **48 kHz I2S 全双工音频链路**：配置 `AUDIO_INPUT_SAMPLE_RATE = 48000` / `AUDIO_OUTPUT_SAMPLE_RATE = 48000`，由 `I2C_NUM_0`（100 kHz，开启滤波抗毛刺 `glitch_ignore_cnt = 7`）初始化 `ES8311`（`0x18`），配合 `NS4150B` 功放使能脚完成收放全双工与离线唤醒打通。
+   - **LVGL 显示与 SPI DMA 稳定优化**：使用 `SPI3_HOST` 自动 DMA 通道驱动 `ST7789`（240×240 RGB565），将总线时钟由 `80 MHz` 调整为 `40 MHz` 彻底消除长排线闪烁，并集成 `PwmBacklight` 亮度持久化恢复与 MCP 语音控设接口。
+
+2. **资源包 OTA 批量预擦除与坏分区覆写自愈**（[`assets.cc`](Firmware/xiaozhi-esp32/main/assets.cc)）
+   - **批量预擦除替代逐扇区擦除**：进入 `Assets::Download()` 后先调用 `UnApplyPartition()` 解除 Flash MMAP，按 `content_length` 对齐扇区边界后通过 `esp_partition_erase_range()` 一次性完成整段预擦除，消除 6 MB 级资源包下载流中途因逐扇区擦除阻塞导致的 HTTP 超时断链（6.24 MB 实测全程 ~111 s）。
+   - **头部后置原子提交 + NVS 状态自愈**：下载流中先将前 12 字节资源头暂存 `header_buf`，从 `offset = 12` 连续写入全部 payload 并核验总长度完整后，最后一步才原子回写 `offset = 0` 的 12 字节头部；同步保留 NVS 下载地址状态，一旦中途断电/断网造成分区校验失败，`InitializePartition()` 识别坏分区后可直接覆写修复，避免“升级半途变砖或无法重试”。
+
 ### 开发环境
 
 以下环境为本项目实际编译、烧录和运行验证环境：
@@ -414,17 +428,10 @@ idf.py -p COMx flash monitor
 | 6 MB 资源包升级耗时较长 | 已优化 | 批量擦除后约 111 秒完成，仍受网络和 Flash 写入速度限制 |
 | 电池供电与续航 | 计划中 | 需要等电池电源路径和电量计版本完成后再补实测数据 |
 
-## 维护约定
+## 维护与演进
 
-- 新功能、硬件修改和文档更新先记录到 `CHANGELOG.md` 的 `Unreleased`。
-- `ROADMAP.md` 中的任务完成后，再移动到 README 的正式功能或优化章节。
-- PCB 或原理图重新设计时，新增对应版本图片和版本记录，不覆盖旧版本。
-- 稳定版本使用 Git tag 发布，并记录兼容性和实测结果。
-
-## 执行计划
-
-当前任务和完成标准见 [PLAN.md](PLAN.md)。第一优先级先完成完整烧录教程和
-远端 `v1.0.0` 标签修复。
+- 版本变更记录见 [CHANGELOG.md](CHANGELOG.md)，后续锂电便携供电、传感器扩展与低功耗演进规划见 [ROADMAP.md](ROADMAP.md) 与 [PLAN.md](PLAN.md)。
+- 稳定版本通过 Git Tag + GitHub Actions 构建发布，附带预编译固件与 SHA256 校验文件。
 
 ## 仓库内容
 
